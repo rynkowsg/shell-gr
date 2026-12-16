@@ -2,9 +2,11 @@
 
 ## [Unreleased]
 
-- **checkout**: Deepen with `GR_GITCO__DEPTH_UNTIL_TAG` until every commit since the tag is fetched, so the commits of a branch merged since the tag are counted too, e.g. by GitVersion
+[Unreleased]: https://github.com/rynkowsg/shell-gr/compare/v0.9.1..main
 
-[Unreleased]: https://github.com/rynkowsg/shell-gr/compare/v0.9.0..main
+## [0.9.1](https://github.com/rynkowsg/shell-gr/commits/v0.9.1) (2026-12-16)
+
+- **checkout**: Deepen with `GR_GITCO__DEPTH_UNTIL_TAG` until every commit since the tag is fetched, so the commits of a branch merged since the tag are counted too, e.g. by GitVersion
 
 ## [0.9.0](https://github.com/rynkowsg/shell-gr/commits/v0.9.0) (2026-11-24)
 
