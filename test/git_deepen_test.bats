@@ -108,6 +108,46 @@ checkout_until_tag() {
   [ "$(git -C "${DEST_DIR}" rev-list --count HEAD)" = "40" ]
 }
 
+@test "git_deepen_to_tag - branch merged since the tag" {
+  # GIVEN a tag 4 commits behind HEAD on main, and a branch of 30 commits
+  # merged since the tag, so the branch reaches below the first round, with
+  # history going on past the rounds needed, so the clone stays shallow
+  #
+  #   * commit 1 (HEAD -> main)
+  #   * commit 0
+  #   *   merge side
+  #   |\
+  #   | * commit 29 (side)
+  #   | 30                      commit 0 to commit 29, 30 commits in all
+  #   | * commit 0              32 commits behind HEAD, below the first round
+  #   * | commit on main
+  #   |/
+  #   * commit 99 (tag: v1.0.0) 4 commits behind HEAD, in the first round
+  #   100                       commit 0 to commit 99, 100 commits in all
+  #   * commit 0
+  #
+  # The first round reaches the tag but not the start of side. Counting
+  # stops at the tag, so the expected count is 30 on side, plus commit on
+  # main, merge side, commit 0 and commit 1, which makes 34.
+  add_commits 100
+  git -C "${ORIGIN_DIR}" tag v1.0.0
+  git -C "${ORIGIN_DIR}" checkout -q -b side
+  add_commits 30
+  git -C "${ORIGIN_DIR}" checkout -q main
+  # The message differs from "commit 0" on side. Empty commits with the same
+  # parent, message and second would be one and the same commit.
+  git -C "${ORIGIN_DIR}" commit -q --allow-empty -m "commit on main"
+  git -C "${ORIGIN_DIR}" merge -q --no-ff -m "merge side" side
+  add_commits 2
+  # WHEN the branch is checked out until a tag
+  checkout_until_tag main
+  # THEN the tag describes HEAD with every commit since it, those of the
+  # branch included
+  [[ "$(git -C "${DEST_DIR}" describe --tags)" == "v1.0.0-34-g"* ]]
+  #  AND the history below the tag stays shallow
+  [ "$(git -C "${DEST_DIR}" rev-parse --is-shallow-repository)" = "true" ]
+}
+
 @test "git_deepen_to_tag - full clone without tags" {
   # GIVEN a repo without tags
   add_commits 5

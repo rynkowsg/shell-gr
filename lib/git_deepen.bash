@@ -37,8 +37,22 @@ _git_deepen_upstream() {
   printf "%s %s\n" "${upstream_remote}" "${upstream_remote_ref}:${upstream_tracking_ref}"
 }
 
+# Succeeds when some commit of HEAD since the given commit is on the shallow
+# boundary, so its parents are not fetched yet.
+# $1 - commit, e.g. the commit of a tag
+_git_deepen_cut_since() {
+  local -r since="${1}"
+  [ "$(git rev-parse --is-shallow-repository)" = "true" ] || return 1
+  # grep reads all its input, so rev-list never gets SIGPIPE under pipefail.
+  git rev-list HEAD --not "${since}" \
+    | grep -F -x -f "$(git rev-parse --git-path shallow)" >/dev/null
+}
+
 # Deepens a shallow repo until the history of HEAD reaches a tag whose name
-# matches a regex, then fetches the matching tags found in that history.
+# matches a regex, and until every commit since that tag is fetched, then
+# fetches the matching tags found in that history. --deepen counts commits from
+# the tip, so a branch merged since the tag can still be cut off when the tag
+# shows up. Tools like GitVersion count every commit since the tag.
 # Each round deepens twice as much as the one before. When no matching tag
 # shows up within these rounds, or the remote has none, it fetches the full
 # history. A repo with the full history is not deepened, but it still gets the
@@ -112,14 +126,17 @@ git_deepen_to_tag() {
 
   local step=10
   local round=0
+  local found_sha
   local -a found_names found_refspecs names
   while true; do
+    found_sha=""
     found_names=()
     found_refspecs=()
     if [ ${#commit_tags[@]} -gt 0 ]; then
       # grep streams the history, so even a long one is never held in memory.
       # rev-list starts from HEAD, so the first tag found is the nearest one.
       while read -r sha; do
+        found_sha="${found_sha:-"${sha}"}"
         read -r -a names <<<"${commit_tags["${sha}"]}"
         for name in "${names[@]}"; do
           found_names+=("${name}")
@@ -128,10 +145,13 @@ git_deepen_to_tag() {
       done < <(git rev-list HEAD | grep -F -x -f <(printf "%s\n" "${!commit_tags[@]}"))
     fi
     if [ ${#found_refspecs[@]} -gt 0 ]; then
-      git fetch --no-tags "${remote}" "${found_refspecs[@]}"
-      printf "%s\n" "- found tag: ${found_names[0]}"
-      printf "%s\n" ""
-      return 0
+      if ! _git_deepen_cut_since "${found_sha}"; then
+        git fetch --no-tags "${remote}" "${found_refspecs[@]}"
+        printf "%s\n" "- found tag: ${found_names[0]}"
+        printf "%s\n" ""
+        return 0
+      fi
+      printf "%s\n" "- found tag ${found_names[0]}, but some commits since it are not fetched yet"
     fi
     if [ "$(git rev-parse --is-shallow-repository)" != "true" ]; then
       printf "${YELLOW}%s${NC}\n" "- no matching tag in the history of HEAD"
