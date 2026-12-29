@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- **ssh**: Fail the validation only when `ssh` itself fails (exit code 255), and report its real exit code
 - **ssh**: Add Codeberg host keys to `known_hosts`
 - **checkout**: Keep the GitHub token out of the printed repo URL
 - **git**: Add `git_url_ssh_host` to get the host of an SSH repo URL

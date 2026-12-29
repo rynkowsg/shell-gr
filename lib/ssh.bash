@@ -160,14 +160,14 @@ EOF
 
   # --- validate
   printf "${GREEN}%s${NC}\n" "Setting up SSH...  Validating GitHub authentication"
-  ssh "${ssh_params[@]}" -T git@github.com || case $? in
-    0) ;; # since we ssh github, it should never happen
-    1) ;; # ignore, 1 is here acceptable
-    *)
-      echo "ssh validation failed with exit code $?"
-      exit 1
-      ;;
-  esac
+  # Forges close the session with a non-zero code even after a successful login (GitHub returns 1).
+  # ssh itself returns 255 when it can not connect or log in, so only that code fails the setup.
+  local ssh_exit_code=0
+  ssh "${ssh_params[@]}" -T git@github.com || ssh_exit_code="${?}"
+  if [ "${ssh_exit_code}" -eq 255 ]; then
+    printf "${RED}%s${NC}\n" "ssh validation failed with exit code ${ssh_exit_code}"
+    exit 1
+  fi
   printf "%s\n" ""
 
   printf "${GREEN}%s${NC}\n" "Setting up SSH... DONE"
