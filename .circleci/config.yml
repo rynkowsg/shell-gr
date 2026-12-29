@@ -7,12 +7,12 @@ constants:
 
 orbs:
   # orb info: https://circleci.com/developer/orbs/orb/rynkowsg/checkout
-  checkout: rynkowsg/checkout@0.3.0
+  checkout: rynkowsg/checkout@0.6.0
   # orb info: https://circleci.com/developer/orbs/orb/rynkowsg/mise
   # changelog: https://github.com/rynkowsg/mise-orb/blob/main/CHANGELOG.md
-  mise: rynkowsg/mise@0.1.1
+  mise: rynkowsg/mise@0.1.2
   # orb info: https://circleci.com/developer/orbs/orb/rynkowsg/rynkowsg
-  rynkowsg: rynkowsg/rynkowsg@0.5.0
+  rynkowsg: rynkowsg/rynkowsg@0.8.1
 
 executors:
   docker_base_small_x86:
