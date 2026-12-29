@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- **git**: Add `git_url_ssh_host` to get the host of an SSH repo URL
 - **mask**: Add `mask_presence` to log whether a secret is set without its content or length
 
 [Unreleased]: https://github.com/rynkowsg/shell-gr/compare/v0.9.1..main
