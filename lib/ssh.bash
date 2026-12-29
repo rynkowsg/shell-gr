@@ -24,6 +24,8 @@ setup_ssh() {
   local -r input_CHECKOUT_KEY_PUBLIC="${GR_SSH__CHECKOUT_KEY_PUBLIC:-}"
   local -r input_SSH_PUBLIC_KEY_B64="${GR_SSH__SSH_PUBLIC_KEY_B64:-}"
   local -r input_DEBUG_SSH="${GR_SSH__DEBUG_SSH:-}"
+  # Host to check the SSH identity against, e.g. "codeberg.org". GitHub when not given.
+  local -r input_VALIDATE_HOST="${GR_SSH__VALIDATE_HOST:-}"
 
   printf "${GREEN}%s${NC}\n" "Setting up SSH..."
   # --- create SSH dir
@@ -159,11 +161,12 @@ EOF
   printf "%s\n" ""
 
   # --- validate
-  printf "${GREEN}%s${NC}\n" "Setting up SSH...  Validating GitHub authentication"
+  local -r validate_host="${input_VALIDATE_HOST:-"github.com"}"
+  printf "${GREEN}%s${NC}\n" "Setting up SSH...  Validating authentication with ${validate_host}"
   # Forges close the session with a non-zero code even after a successful login (GitHub returns 1).
   # ssh itself returns 255 when it can not connect or log in, so only that code fails the setup.
   local ssh_exit_code=0
-  ssh "${ssh_params[@]}" -T git@github.com || ssh_exit_code="${?}"
+  ssh "${ssh_params[@]}" -T "git@${validate_host}" || ssh_exit_code="${?}"
   if [ "${ssh_exit_code}" -eq 255 ]; then
     printf "${RED}%s${NC}\n" "ssh validation failed with exit code ${ssh_exit_code}"
     exit 1

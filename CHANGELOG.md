@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- **ssh**: Add `GR_SSH__VALIDATE_HOST` to validate the SSH identity against a given host, e.g. `codeberg.org`; GitHub stays the default
 - **ssh**: Fail the validation only when `ssh` itself fails (exit code 255), and report its real exit code
 - **ssh**: Add Codeberg host keys to `known_hosts`
 - **checkout**: Keep the GitHub token out of the printed repo URL
