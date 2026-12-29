@@ -23,7 +23,7 @@ jobs:
       - checkout/checkout: {depth: 1}
       - mise/setup:
           # Keep mise_version in sync with the mise version in mise.toml.
-          mise_version: v2026.11.11 # https://github.com/jdx/mise/releases
+          mise_version: v2026.12.8 # https://github.com/jdx/mise/releases
           # java is here because babashka needs it, and babashka runs sosh.
           tools: >-
             babashka java
@@ -39,7 +39,7 @@ jobs:
       - checkout/checkout: {depth: 1}
       - mise/setup:
           # Keep mise_version in sync with the mise version in mise.toml.
-          mise_version: v2026.11.11 # https://github.com/jdx/mise/releases
+          mise_version: v2026.12.8 # https://github.com/jdx/mise/releases
           # java is here because babashka needs it, and babashka runs sosh.
           tools: >-
             babashka java

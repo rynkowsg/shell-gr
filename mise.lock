@@ -165,50 +165,50 @@ checksum = "sha256:849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5e
 url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
 
 [[tools.mise]]
-version = "2026.11.11"
+version = "2026.12.8"
 backend = "aqua:jdx/mise"
-specifiers = ["2026.11.11"]
+specifiers = ["2026.12.8"]
 
 [tools.mise."platforms.linux-arm64"]
-checksum = "sha256:06231a655ae71c6641230f563ab45c344fbea56a19ff5e8377603f536df6088e"
-url = "https://github.com/jdx/mise/releases/download/v2026.11.11/mise-v2026.11.11-linux-arm64-musl.tar.gz"
-url_api = "https://api.github.com/repos/jdx/mise/releases/assets/772272451"
+checksum = "sha256:15736c151bbf552ee88a425d04281dfaa68be686d0e2659409a90994ee7afd23"
+url = "https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-linux-arm64-musl.tar.gz"
+url_api = "https://api.github.com/repos/jdx/mise/releases/assets/879345162"
 provenance = "minisign"
 
 [tools.mise."platforms.linux-arm64-musl"]
-checksum = "sha256:06231a655ae71c6641230f563ab45c344fbea56a19ff5e8377603f536df6088e"
-url = "https://github.com/jdx/mise/releases/download/v2026.11.11/mise-v2026.11.11-linux-arm64-musl.tar.gz"
-url_api = "https://api.github.com/repos/jdx/mise/releases/assets/772272451"
+checksum = "sha256:15736c151bbf552ee88a425d04281dfaa68be686d0e2659409a90994ee7afd23"
+url = "https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-linux-arm64-musl.tar.gz"
+url_api = "https://api.github.com/repos/jdx/mise/releases/assets/879345162"
 provenance = "minisign"
 
 [tools.mise."platforms.linux-x64"]
-checksum = "sha256:4760a05d70f8fcc2176f935705060c709bafde86e98b01a836ccd68129ccbc3d"
-url = "https://github.com/jdx/mise/releases/download/v2026.11.11/mise-v2026.11.11-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/jdx/mise/releases/assets/772273216"
+checksum = "sha256:a1dd94dac6bb6cb9b4bd040b15b9654bd1c8ebc7340e65515684003e39b92c2d"
+url = "https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/jdx/mise/releases/assets/879346286"
 provenance = "minisign"
 
 [tools.mise."platforms.linux-x64-musl"]
-checksum = "sha256:4760a05d70f8fcc2176f935705060c709bafde86e98b01a836ccd68129ccbc3d"
-url = "https://github.com/jdx/mise/releases/download/v2026.11.11/mise-v2026.11.11-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/jdx/mise/releases/assets/772273216"
+checksum = "sha256:a1dd94dac6bb6cb9b4bd040b15b9654bd1c8ebc7340e65515684003e39b92c2d"
+url = "https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/jdx/mise/releases/assets/879346286"
 provenance = "minisign"
 
 [tools.mise."platforms.macos-arm64"]
-checksum = "sha256:3a0b7a727d86bd15a64c6df9ef6531111a4741b07e6f1e2bb6f6bb5b09e2663f"
-url = "https://github.com/jdx/mise/releases/download/v2026.11.11/mise-v2026.11.11-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/jdx/mise/releases/assets/772273513"
+checksum = "sha256:4f6c7f7afdbf5286cf3a7c53b36be38012b9f84094611a24b40fc24e83ab617b"
+url = "https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/jdx/mise/releases/assets/879346638"
 provenance = "minisign"
 
 [tools.mise."platforms.macos-x64"]
-checksum = "sha256:7784da9fd85c77a0f0df6e6e39a6908089afc2a3f2c7ade78d362147fc4ef222"
-url = "https://github.com/jdx/mise/releases/download/v2026.11.11/mise-v2026.11.11-macos-x64.tar.gz"
-url_api = "https://api.github.com/repos/jdx/mise/releases/assets/772273606"
+checksum = "sha256:c5dc231c9c4a28ba5784b7492e158fec193db125ea3e3bec595efb42ceae8d1e"
+url = "https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-macos-x64.tar.gz"
+url_api = "https://api.github.com/repos/jdx/mise/releases/assets/879346746"
 provenance = "minisign"
 
 [tools.mise."platforms.windows-x64"]
-checksum = "sha256:f4fcad8e9ca83ba81b709f2636a860f2b7d8c39af17115944493aab8c4ca6fab"
-url = "https://github.com/jdx/mise/releases/download/v2026.11.11/mise-v2026.11.11-windows-x64.zip"
-url_api = "https://api.github.com/repos/jdx/mise/releases/assets/772273736"
+checksum = "sha256:6775c66b8e07314433dc4bf85850d042a6cd8177c9062a5952d319b748f9f823"
+url = "https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-windows-x64.zip"
+url_api = "https://api.github.com/repos/jdx/mise/releases/assets/879346973"
 provenance = "minisign"
 
 [[tools.shellcheck]]
