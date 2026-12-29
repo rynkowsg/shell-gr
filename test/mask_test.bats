@@ -9,7 +9,7 @@ _ROOT_DIR="$(cd "${_TEST_DIR}/.." && pwd -P || exit 1)"
 _SHELL_GR_DIR="${_ROOT_DIR}"
 # Library Sourcing
 source "${_SHELL_GR_DIR}/lib/bats_assert.bash" # assert_equal
-source "${_SHELL_GR_DIR}/lib/mask.bash"        # mask
+source "${_SHELL_GR_DIR}/lib/mask.bash"        # mask, mask_presence
 
 mask_string() { # @test
   on_input="test"
@@ -29,5 +29,26 @@ mask_number() { # @test
   on_input=1
   expected="*"
   result="$(mask "${on_input}")"
+  assert_equal "${expected}" "${result}"
+}
+
+mask_presence_empty() { # @test
+  on_input=""
+  expected=""
+  result="$(mask_presence "${on_input}")"
+  assert_equal "${expected}" "${result}"
+}
+
+mask_presence_string() { # @test
+  on_input="secret-token"
+  expected="<set>"
+  result="$(mask_presence "${on_input}")"
+  assert_equal "${expected}" "${result}"
+}
+
+mask_presence_multiline() { # @test
+  on_input="$(printf '%s\n' "-----BEGIN OPENSSH PRIVATE KEY-----" "b3BlbnNzaC1rZXktdjEAAAAA" "-----END OPENSSH PRIVATE KEY-----")"
+  expected="<set>"
+  result="$(mask_presence "${on_input}")"
   assert_equal "${expected}" "${result}"
 }

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **mask**: Add `mask_presence` to log whether a secret is set without its content or length
+
 [Unreleased]: https://github.com/rynkowsg/shell-gr/compare/v0.9.1..main
 
 ## [0.9.1](https://github.com/rynkowsg/shell-gr/commits/v0.9.1) (2026-12-16)
