@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- **ssh**: Group `known_hosts` entries by forge and give `github.com` and `ssh.github.com` one shared entry per key
 - **ssh**: Add `GR_SSH__VALIDATE_HOST` to validate the SSH identity against a given host, e.g. `codeberg.org`; GitHub stays the default
 - **ssh**: Fail the validation only when `ssh` itself fails (exit code 255), and report its real exit code
 - **ssh**: Add Codeberg host keys to `known_hosts`
