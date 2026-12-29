@@ -11,8 +11,6 @@ orbs:
   # orb info: https://circleci.com/developer/orbs/orb/rynkowsg/mise
   # changelog: https://github.com/rynkowsg/mise-orb/blob/main/CHANGELOG.md
   mise: rynkowsg/mise@0.1.2
-  # orb info: https://circleci.com/developer/orbs/orb/rynkowsg/rynkowsg
-  rynkowsg: rynkowsg/rynkowsg@0.8.1
 
 executors:
   docker_base_small_x86:
@@ -30,10 +28,9 @@ jobs:
           <<: *mise_shared_opts
           # java is here because babashka needs it, and babashka runs sosh.
           tools: >-
-            babashka java
+            babashka java sosh
             shellcheck
             shfmt
-      - rynkowsg/install_sosh: { version: "v0.2.0" }
       - run: make lint
       - run: make format-check
 
@@ -45,9 +42,8 @@ jobs:
           <<: *mise_shared_opts
           # java is here because babashka needs it, and babashka runs sosh.
           tools: >-
-            babashka java
+            babashka java sosh
             bats
-      - rynkowsg/install_sosh: { version: "v0.2.0" }
       - run: make test
 
 workflows:
