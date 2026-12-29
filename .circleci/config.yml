@@ -1,5 +1,10 @@
 version: 2.1
 
+constants:
+  # releases: https://github.com/jdx/mise/releases
+  # Keep mise_version in sync with the mise version in mise.toml.
+  - &mise_shared_opts {mise_version: v2026.12.8}
+
 orbs:
   # orb info: https://circleci.com/developer/orbs/orb/rynkowsg/checkout
   checkout: rynkowsg/checkout@0.3.0
@@ -22,8 +27,7 @@ jobs:
     steps:
       - checkout/checkout: {depth: 1}
       - mise/setup:
-          # Keep mise_version in sync with the mise version in mise.toml.
-          mise_version: v2026.12.8 # https://github.com/jdx/mise/releases
+          <<: *mise_shared_opts
           # java is here because babashka needs it, and babashka runs sosh.
           tools: >-
             babashka java
@@ -38,8 +42,7 @@ jobs:
     steps:
       - checkout/checkout: {depth: 1}
       - mise/setup:
-          # Keep mise_version in sync with the mise version in mise.toml.
-          mise_version: v2026.12.8 # https://github.com/jdx/mise/releases
+          <<: *mise_shared_opts
           # java is here because babashka needs it, and babashka runs sosh.
           tools: >-
             babashka java
