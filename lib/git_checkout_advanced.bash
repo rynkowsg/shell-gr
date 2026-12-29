@@ -53,15 +53,15 @@ git_checkout_advanced() {
   local repo_url
   repo_url="$(github_authorized_repo_url "${input_REPO_URL}" "${github_token}")"
   if [[ "${repo_url}" != "${input_REPO_URL}" ]]; then
-    printf "${GREEN}%s${NC}\n" "Detected GitHub token. Update:"
-    printf "%s\n" "- repo_url: ${repo_url}"
+    printf "${GREEN}%s${NC}\n" "Detected GitHub token. Fetching with the token in the repo URL."
   fi
   readonly repo_url
 
   # To facilitate cloning shallow repo for branch, tag or particular sha,
   # we don't use `git clone`, but combination of `git init` & `git fetch`.
   printf "${GREEN}%s${NC}\n" "Establishing git repo..."
-  printf "%s\n" "- repo_url: ${repo_url}"
+  # The URL is printed as given, so a GitHub token added to it stays out of the log.
+  printf "%s\n" "- repo_url: ${input_REPO_URL}"
   printf "%s\n" "- remote_name: ${remote_name}"
   printf "%s\n" "- dst: ${dest}"
   printf "%s\n" ""
