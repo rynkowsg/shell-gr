@@ -35,7 +35,7 @@ java = "temurin-25.0.5.1+2.0.LTS"
 # releases: https://github.com/jdx/mise/releases
 # changelog: https://github.com/jdx/mise/blob/main/CHANGELOG.md
 # Keep in sync with `mise_version` in .circleci/config.yml.
-mise = "2026.11.11"
+mise = "2026.12.8"
 
 # releases: https://github.com/koalaman/shellcheck/releases
 # changelog: https://github.com/koalaman/shellcheck/blob/master/CHANGELOG.md

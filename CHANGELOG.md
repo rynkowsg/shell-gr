@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+- **ssh**: Group `known_hosts` entries by forge and give `github.com` and `ssh.github.com` one shared entry per key
+- **ssh**: Add `GR_SSH__VALIDATE_HOST` to validate the SSH identity against a given host, e.g. `codeberg.org`; GitHub stays the default
+- **ssh**: Fail the validation only when `ssh` itself fails (exit code 255), and report its real exit code
+- **ssh**: Add Codeberg host keys to `known_hosts`
+- **checkout**: Keep the GitHub token out of the printed repo URL
+- **git**: Add `git_url_ssh_host` to get the host of an SSH repo URL
+- **mask**: Add `mask_presence` to log whether a secret is set without its content or length
+
 [Unreleased]: https://github.com/rynkowsg/shell-gr/compare/v0.9.1..main
 
 ## [0.9.1](https://github.com/rynkowsg/shell-gr/commits/v0.9.1) (2026-12-16)
